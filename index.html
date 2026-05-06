@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <style>
+        *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#007bff;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:1000px;
+    margin:30px auto;
+}
+
+.task-form,
+.task-list{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.task-form h2,
+.task-list h2{
+    margin-bottom:15px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:16px;
+}
+
+textarea{
+    resize:none;
+    height:100px;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    background:#28a745;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#218838;
+}
+
+#errorMsg{
+    color:red;
+    margin-top:10px;
+}
+
+.task-card{
+    background:#fafafa;
+    border-left:6px solid #007bff;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.task-card:hover{
+    transform:translateY(-3px);
+}
+
+.task-card h3{
+    margin-bottom:10px;
+}
+
+.priority{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    color:white;
+    font-size:14px;
+    margin-top:10px;
+}
+
+.high{
+    background:red;
+}
+
+.medium{
+    background:orange;
+}
+
+.low{
+    background:green;
+}
+
+.delete-btn{
+    background:#dc3545;
+    margin-top:10px;
+}
+
+.delete-btn:hover{
+    background:#c82333;
+}
+
+@media(max-width:768px){
+    .container{
+        width:95%;
+    }
+}
+    </style>
+
+    <header>
+        <h1>Task Manager Dashboard</h1>
+    </header>
+
+    <div class="container">
+
+        <!-- Task Form -->
+        <div class="task-form">
+            <h2>Add New Task</h2>
+
+            <input type="text" id="taskTitle" placeholder="Enter Task Title">
+
+            <textarea id="taskDesc" placeholder="Enter Task Description"></textarea>
+
+            <select id="taskPriority">
+                <option value="">Select Priority</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+            </select>
+
+            <button id="addTaskBtn">Add Task</button>
+
+            <p id="errorMsg"></p>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list">
+            <h2>Your Tasks</h2>
+
+            <div id="tasksContainer"></div>
+        </div>
+
+    </div>
+
+    <script src="script1.js"></script>
+</body>
+</html>
